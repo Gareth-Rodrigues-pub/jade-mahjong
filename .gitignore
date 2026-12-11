@@ -1,0 +1,10 @@
+node_modules/
+.claude/
+*.apk
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/capacitor-cordova-android-plugins/
+*.zip

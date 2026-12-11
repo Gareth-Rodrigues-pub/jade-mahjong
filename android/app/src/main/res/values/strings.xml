@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Jade Mahjong</string>
+    <string name="title_activity_main">Jade Mahjong</string>
+    <string name="package_name">com.jademahjong.solitaire</string>
+    <string name="custom_url_scheme">com.jademahjong.solitaire</string>
+</resources>

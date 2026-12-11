@@ -1,0 +1,9 @@
+{
+  "appId": "com.jademahjong.solitaire",
+  "appName": "Jade Mahjong",
+  "webDir": "www",
+  "backgroundColor": "#06200f",
+  "android": {
+    "allowMixedContent": false
+  }
+}

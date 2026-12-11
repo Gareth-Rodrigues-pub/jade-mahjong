@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a2a1b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jade Mahjong">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<title>Jade Mahjong Solitaire</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- dark green landscape backdrop -->
+<svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="bgSky" cx="50%" cy="38%" r="80%">
+      <stop offset="0" stop-color="#1b5a3b"/><stop offset=".55" stop-color="#0f3d28"/><stop offset="1" stop-color="#06200f"/>
+    </radialGradient>
+    <linearGradient id="bgMist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a7a52" stop-opacity="0"/><stop offset="1" stop-color="#2a7a52" stop-opacity=".22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgSky)"/>
+  <circle cx="1240" cy="170" r="74" fill="#2d7a53" opacity=".35"/>
+  <circle cx="1240" cy="170" r="110" fill="#2d7a53" opacity=".1"/>
+  <path d="M0 560 L140 430 L260 520 L400 360 L520 470 L640 400 L800 540 L930 420 L1060 500 L1210 350 L1360 480 L1480 410 L1600 500 L1600 900 L0 900Z" fill="#124a31" opacity=".8"/>
+  <rect y="430" width="1600" height="200" fill="url(#bgMist)"/>
+  <path d="M0 660 C160 580 300 620 440 650 C600 690 700 560 880 600 C1040 636 1160 690 1300 640 C1420 600 1520 620 1600 650 L1600 900 L0 900Z" fill="#0d3a26"/>
+  <path d="M0 760 C200 700 380 740 560 760 C760 784 900 700 1100 730 C1300 760 1440 720 1600 750 L1600 900 L0 900Z" fill="#092c1c"/>
+  <g fill="#072416">
+    <path d="M90 770 l26 -70 l26 70Z M96 742 l20 -56 l20 56Z M102 716 l14 -42 l14 42Z"/>
+    <path d="M170 780 l20 -54 l20 54Z M175 758 l15 -42 l15 42Z"/>
+    <path d="M1380 760 l28 -78 l28 78Z M1387 730 l21 -60 l21 60Z M1394 702 l14 -44 l14 44Z"/>
+    <path d="M1470 770 l20 -54 l20 54Z M1475 748 l15 -42 l15 42Z"/>
+    <path d="M0 830 C300 790 500 820 800 826 C1100 832 1300 800 1600 820 L1600 900 L0 900Z"/>
+  </g>
+</svg>
+
+<div id="defs"></div>
+
+<!-- HOME -->
+<section id="home" class="screen">
+  <div class="home-card">
+    <h1>Jade Mahjong</h1>
+    <p class="sub">Solitaire</p>
+
+    <div class="label">Difficulty</div>
+    <div class="seg" id="diffSeg"></div>
+    <p class="blurb" id="diffBlurb"></p>
+
+    <div class="home-buttons">
+      <button class="btn primary" id="btnPlay">Play</button>
+      <button class="btn" id="btnLevels">Levels</button>
+      <button class="btn" id="btnHow">How to play</button>
+    </div>
+
+    <div class="toggles">
+      <label><input type="checkbox" id="optSound"> Sound</label>
+      <label><input type="checkbox" id="optPlayable"> Light up playable tiles</label>
+    </div>
+    <p class="promise">No ads. No purchases. No interruptions. Works offline.</p>
+  </div>
+</section>
+
+<!-- LEVEL SELECT -->
+<section id="levels" class="screen hidden">
+  <header class="bar">
+    <button class="btn small" id="btnLevelsBack">&#8592; Back</button>
+    <h2>Levels <span id="levelsDiff"></span></h2>
+    <span class="bar-stat" id="levelsStars"></span>
+  </header>
+  <div class="level-grid" id="levelGrid"></div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen hidden">
+  <aside id="hud">
+    <div class="hud-title">
+      <div id="hudLevel">Level 1</div>
+      <div id="hudName" class="dim">Garden</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Time</span><b id="hudTime">0:00</b></div>
+      <div class="stat"><span>Score</span><b id="hudScore">0</b></div>
+      <div class="stat"><span>Tiles</span><b id="hudTiles">0</b></div>
+      <div class="stat"><span>Moves</span><b id="hudMoves">0</b></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnHint">Hint <i id="cntHint"></i></button>
+      <button class="btn" id="btnShuffle">Shuffle <i id="cntShuffle"></i></button>
+      <button class="btn" id="btnUndo">Undo <i id="cntUndo"></i></button>
+      <button class="btn" id="btnPause">Pause</button>
+    </div>
+  </aside>
+  <div id="boardWrap"><div id="board"></div></div>
+</section>
+
+<!-- DIALOG -->
+<div id="overlay" class="hidden">
+  <div class="dialog">
+    <div id="dlgBody"></div>
+    <div id="dlgButtons" class="dlg-buttons"></div>
+  </div>
+</div>
+
+<script src="js/tiles.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
